@@ -52,3 +52,18 @@ maps, full bilingual stories, conditional sourced flood reports, private birthda
 matches, commute and local share images. Follow the complete architecture,
 Applicable Impeccable UX baseline, Approved Visual Contract and controller
 verification plan in the linked decision. No Vercel interaction or publishing.
+
+## Creator credit and favicon
+
+Charlie requested a link to jcharlie.dev inside the existing sources disclosure
+and the header’s gold drop as the browser icon. Keep the bilingual credit
+separate from all existing data credits and licenses. Use the header shape
+and palette from `src/app/globals.css`. Continue on `feat/UW-1-ulan-wrapped`
+from `dev` at `6dc2b98293a93f04bf3c76d28cdafb75e8978ea1`.
+The controller checks both languages, the link and served icon in a browser
+and runs type checks. The combined code reviewer checks the diff.
+
+Charlie also requested Open Graph for Ulan Wrapped. Use one public landscape
+card based on the existing welcome scene. Check the title, description,
+absolute image URL and dimensions on both home and place links. Keep private
+inputs out of the card and preserve shared place links.

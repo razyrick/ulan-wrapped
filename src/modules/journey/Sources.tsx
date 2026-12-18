@@ -3,6 +3,10 @@ export function Sources({ lang }: { lang: Language }) {
 	return (
 		<details className="sources">
 			<summary>{lang === "en" ? "Map & data sources" : "Pinagmulan ng mapa at datos"}</summary>
+			<p>
+				{lang === "en" ? "Created by" : "Gawa ng"}{" "}
+				<a href="https://jcharlie.dev" target="_blank" rel="noopener noreferrer">jcharlie.dev</a>
+			</p>
 			{lang === "en"
 				? "Weather estimates from Open-Meteo (CC BY 4.0), Asia/Manila. A rainy day has at least 1 mm of rain. Boundaries adapted from James Faeldon’s Philippine maps, PSGC Q3 2026, NAMRIA and PSA via OCHA COD-AB (CC BY 3.0 IGO). Projected with D3 Geo."
 				: "Mga tantiya ng panahon mula sa Open-Meteo (CC BY 4.0), Asia/Manila. Maulan ang araw kung umabot sa 1 mm ang ulan. Mga hangganan mula sa mga mapa ng Pilipinas ni James Faeldon, PSGC Q3 2026, NAMRIA at PSA sa pamamagitan ng OCHA COD-AB (CC BY 3.0 IGO). Ginamitan ng D3 Geo."}
