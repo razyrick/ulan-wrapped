@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { expect, it, onTestFinished } from "vitest";
-import { prepareSnapshot, SnapshotError } from "../modules/snapshot/service";
+import { prepareRelease, prepareSnapshot, SnapshotError } from "../modules/snapshot/service";
+import { validateReleaseCoverage } from "../modules/snapshot/validation";
 
 async function collect<T>(source: AsyncIterable<T>) {
 	const result: T[] = [];
@@ -110,6 +111,27 @@ it("prepares checked rows in dependency order with separate models, source and f
 	expect(batches.at(-1)?.rows[0]).toMatchObject({ edition: 2026, psgc: barangay, date: first, seq: 1 });
 });
 
+it("rejects a consistent local subset as a nationwide release", async () => {
+	await expect(prepareRelease(await writeFixture())).rejects.toThrow(/nationwide coverage/);
+});
+
+it("requires the four documented weather gaps regardless of order", () => {
+	const geography = { provinces: 82, cities: 149, municipalities: 1493, barangays: 42010 };
+	const gaps = ["1903617148", "1903617147", "1903617146", "1206317017"].map(psgc => ({ psgc }));
+	expect(() => validateReleaseCoverage({ geography, aws: { gaps } })).not.toThrow();
+	gaps[0].psgc = barangay;
+	expect(() => validateReleaseCoverage({ geography, aws: { gaps } })).toThrow(/weather gaps/);
+});
+
+it("allows negative temperatures and fractional city rainfall", async () => {
+	const files = fixture();
+	files[cityPath].places[0].daily_max_c = days.map(() => -1.5);
+	files[cityPath].places[0].daily_rain_mm = days.map(() => 0.1);
+	files[gridPath][0].daily_interval_max_c = days.map(() => -2);
+	files[barangayPath][0].daily_max_tenths_c = days.map(() => -15);
+	await expect(prepareSnapshot(await writeFixture(files))).resolves.toMatchObject({ edition: 2026 });
+});
+
 it("rechecks actual file contents against the prepared hashes when writing", async () => {
 	const dir = await writeFixture();
 	const snapshot = await prepareSnapshot(dir);
@@ -132,6 +154,10 @@ it.each<[string, (files: ReturnType<typeof fixture>) => void]>([
 	["duplicate place", f => { f["frozen/regions.json"].push(f["frozen/regions.json"][0]); }],
 	["grid reference", f => { f[barangayPath][0].grid = 43; }],
 	["hour count", f => { f[gridPath][0].hourly_rain_tenths_mm = [1]; }],
+	["negative city hourly rainfall", f => { f[cityPath].places[0].hourly_rain_mm = [...hours.slice(1), -0.1]; }],
+	["negative city daily rainfall", f => { f[cityPath].places[0].daily_rain_mm = [...days.slice(1), -0.1]; }],
+	["negative grid hourly rainfall", f => { f[gridPath][0].hourly_rain_tenths_mm = [...hours.slice(1), -1]; }],
+	["negative grid daily rainfall", f => { f[gridPath][0].daily_rain_tenths_mm = [...days.slice(1), -1]; }],
 	["numeric values", f => { f[cityPath].places[0].daily_rain_mm = Array(351).fill("1"); }],
 	["flood match", f => { f["frozen/flood-incidents.json"][0].psgc.barangay = city; }],
 	["observation", f => { f["frozen/flood-incidents.json"][0].observations[0].row = 0; }],

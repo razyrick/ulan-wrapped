@@ -1,0 +1,77 @@
+@media (prefers-reduced-motion: no-preference) {
+	.rain {
+		animation: fall 760ms linear 5.5;
+	}
+
+	.splash {
+		transform-box: fill-box;
+		transform-origin: center bottom;
+		animation: spray 920ms ease-out 4.5;
+	}
+
+	.water {
+		transform-box: fill-box;
+		transform-origin: center bottom;
+		animation: fillGauge 950ms cubic-bezier(0.22, 0.61, 0.36, 1);
+	}
+
+	.farCloud {
+		animation: drift 4.6s ease-out;
+	}
+
+	.nearCloud {
+		animation: drift 3.1s ease-out;
+	}
+
+	.runoff {
+		animation: trickle 380ms linear 12;
+	}
+}
+
+@keyframes fall {
+	0% {
+		opacity: 0;
+		transform: translate(10px, -24px);
+	}
+	25%,
+	78% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-10px, 24px);
+	}
+}
+
+@keyframes spray {
+	0% {
+		opacity: 0;
+		transform: scale(0.25);
+	}
+	50% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1.15);
+	}
+}
+
+@keyframes fillGauge {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes drift {
+	from {
+		transform: translateX(-17px);
+	}
+}
+
+@keyframes trickle {
+	to {
+		stroke-dashoffset: -26;
+	}
+}

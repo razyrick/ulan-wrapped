@@ -3,6 +3,8 @@
 !.env.example
 /.vercel/
 /node_modules/
+/.next/
+next-env.d.ts
 /src/generated/
 *.tsbuildinfo
 pnpm-debug.log*

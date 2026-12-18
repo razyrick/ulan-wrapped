@@ -1,0 +1,41 @@
+@media (prefers-reduced-motion: no-preference) {
+	.ray {
+		stroke-dasharray: 80;
+		animation: draw 650ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+	}
+}
+
+@keyframes draw {
+	from {
+		stroke-dashoffset: 80;
+		opacity: 0;
+	}
+	to {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+}
+
+.mesh:empty ~ .spark,
+.mesh:not(:empty) + .still {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.spark {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: shine 850ms ease-in-out 3 alternate;
+	}
+}
+
+@keyframes shine {
+	from {
+		opacity: 0.25;
+		transform: scale(0.4);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}

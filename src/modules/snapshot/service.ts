@@ -4,7 +4,7 @@ import { geography, type Places } from "./geography";
 import { boundaries } from "./boundaries";
 import { weather, weatherGrids } from "./weather";
 import { incidents } from "./floods";
-import { edition, object, records, validateMetadata, type Row } from "./validation";
+import { edition, object, records, validateMetadata, validateReleaseCoverage, type Row } from "./validation";
 
 export { SnapshotError } from "./files";
 
@@ -58,4 +58,10 @@ export async function prepareSnapshot(directory: string): Promise<PreparedSnapsh
 	for await (const { table, rows } of batches(files, coverage, true)) counts[table] += rows.length;
 	files.verifyComplete();
 	return { edition, digest: files.digest, manifest, coverage, sources, counts, batches: () => batches(files, coverage) };
+}
+
+export async function prepareRelease(directory: string): Promise<PreparedSnapshot> {
+	const snapshot = await prepareSnapshot(directory);
+	validateReleaseCoverage(object(snapshot.coverage));
+	return snapshot;
 }

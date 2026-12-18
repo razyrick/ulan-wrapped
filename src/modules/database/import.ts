@@ -1,4 +1,5 @@
 import { Client } from "pg";
+import { schemaFromUrl } from "../_shared/database-env";
 import type { PreparedSnapshot, Table } from "../snapshot/types";
 
 export class ImportError extends Error {
@@ -15,22 +16,6 @@ const tables = {
 } satisfies Record<Table, string>;
 
 type ImportResult = "imported" | "unchanged";
-
-function schemaFromUrl(url: string): string {
-	const schemas = new URL(url).searchParams.getAll("schema");
-	const schema = schemas[0] ?? "public";
-	if (
-		schemas.length > 1 ||
-		!schema.trim() ||
-		schema.includes("\0") ||
-		Buffer.byteLength(schema) > 63 ||
-		schema === "$user" ||
-		schema.startsWith("pg_")
-	) {
-		throw new ImportError("Invalid database schema in the connection URL.");
-	}
-	return schema;
-}
 
 async function writeSnapshot(client: Client, snapshot: PreparedSnapshot): Promise<ImportResult> {
 	const { edition, digest, manifest, coverage, sources, counts } = snapshot;
@@ -92,7 +77,7 @@ export async function importSnapshot(
 	let client: Client | undefined;
 	let inTransaction = false;
 	try {
-		const schema = schemaFromUrl(url);
+		const schema = schemaFromUrl(url, ImportError);
 		client = new Client({ connectionString: url });
 		// pg also emits idle connection errors between batches. The next query
 		// rejects on the closed connection, keeping raw driver details private.

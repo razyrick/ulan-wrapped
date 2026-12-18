@@ -1,0 +1,1194 @@
+body {
+	margin: 0;
+	background: #102f66;
+	color: #fffdf0;
+}
+#uwjourney {
+	--sky: #234fbe;
+	--ink: #102f66;
+	--gold: #ffdf69;
+	--face: "Avenir Next", "Trebuchet MS", sans-serif;
+	--display: "Arial Rounded MT Bold", "Avenir Next", sans-serif;
+	--gutter: max(6vw, (100vw - 1280px) / 2);
+	--source-height: 44px;
+	font: 15px/1.35 var(--face);
+	overflow-wrap: anywhere;
+}
+#uwjourney button {
+	cursor: pointer;
+}
+#uwjourney .phone {
+	container-type: inline-size;
+	isolation: isolate;
+	position: relative;
+	overflow: clip;
+	height: calc(100dvh - var(--source-height));
+	min-height: 320px;
+	background: var(--sky);
+}
+#uwjourney .phone * {
+	box-sizing: border-box;
+}
+#uwjourney .shell {
+	height: 100%;
+	padding: 18px var(--gutter);
+	display: flex;
+	flex-direction: column;
+}
+#uwjourney .line {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 7px;
+}
+#uwjourney .brand {
+	font-size: 18px;
+	letter-spacing: -0.9px;
+	font-weight: 800;
+}
+#uwjourney .tag {
+	font-weight: 700;
+	font-size: 10px;
+	letter-spacing: 1.4px;
+}
+#uwjourney .status {
+	display: flex;
+	gap: 3px;
+	margin-bottom: 13px;
+}
+#uwjourney .status i {
+	flex: 1;
+	height: 3px;
+	background: #ffffff50;
+	border-radius: 3px;
+}
+#uwjourney .status i.on {
+	background: var(--gold);
+}
+#uwjourney .phone button,
+#uwjourney .phone input,
+#uwjourney .phone select {
+	appearance: none;
+	border: none;
+	font:
+		600 15px/1.15 "Helvetica Neue",
+		Arial,
+		sans-serif;
+	padding: 0 15px;
+	letter-spacing: -0.3px;
+	min-height: 46px;
+	border-radius: 28px;
+	background: var(--gold);
+	color: var(--ink);
+}
+#uwjourney .phone .birthday:focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: -3px;
+}
+#uwjourney .phone button:focus-visible,
+#uwjourney .phone input:focus-visible,
+#uwjourney .phone select:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+}
+#uwjourney .phone button:hover {
+	filter: brightness(0.93);
+}
+#uwjourney .phone button.back {
+	width: 46px;
+	flex: none;
+	background: #443cba;
+	color: white;
+	padding: 0;
+	font-size: 21px;
+}
+#uwjourney .phone [hidden] {
+	display: none !important;
+}
+#uwjourney .phone .action {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+}
+#uwjourney .action svg {
+	flex: none;
+}
+#uwjourney .base {
+	margin-top: auto;
+	z-index: 3;
+}
+#uwjourney .credit {
+	font-size: 11.5px;
+	line-height: 1.5;
+	text-align: center;
+	margin-top: 12px;
+}
+#uwjourney .waves {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -2;
+}
+#uwjourney .main {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+}
+#uwjourney .phone h2 {
+	font:
+		900 13cqw/1 "Helvetica Neue",
+		Arial,
+		sans-serif;
+	color: var(--gold);
+	letter-spacing: -0.064em;
+	margin: 0 0 9px -2px;
+}
+#uwjourney .phone .small {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.15px;
+	margin: 19px 0 6px;
+}
+#uwjourney .phone .lookup {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	border-radius: 24px;
+	background: #181460;
+	padding: 0 14px;
+	margin-top: 12px;
+}
+#uwjourney .lookup input {
+	width: 100%;
+	padding: 0 2px;
+	background: transparent;
+	color: white;
+	font-size: 16px;
+	font-weight: 400;
+	min-height: 44px;
+	border-radius: 0;
+}
+#uwjourney .lookup input::placeholder {
+	color: #dbd7ff;
+}
+#uwjourney .results {
+	position: absolute;
+	left: 0;
+	right: 0;
+	background: #181460;
+	top: 59px;
+	z-index: 6;
+	border-radius: 16px;
+	padding: 7px;
+}
+#uwjourney .results button {
+	display: block;
+	color: white;
+	text-align: left;
+	background: none;
+	width: 100%;
+	border-radius: 8px;
+	font-size: 14px;
+}
+#uwjourney .results button:hover {
+	background: #443cba;
+}
+#uwjourney .results p {
+	margin: 12px;
+	font-size: 14px;
+}
+#uwjourney .maparea {
+	position: absolute;
+	top: 145px;
+	bottom: 10px;
+	left: 0;
+	right: 0;
+}
+#uwjourney .geo {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+#uwjourney .maparea .pin {
+	position: absolute;
+	transform: translate(-50%, -100%);
+	padding: 0 13px;
+	background: var(--gold);
+	font-weight: 700;
+	font-size: 14px;
+	min-height: 44px;
+	white-space: nowrap;
+	box-shadow: 0 3px 0 #181460;
+}
+#uwjourney .pin:after {
+	content: "";
+	position: absolute;
+	left: calc(50% - 7px);
+	bottom: -7px;
+	border-top: 9px solid var(--gold);
+	border-left: 7px solid transparent;
+	border-right: 7px solid transparent;
+}
+#uwjourney .phone .heading {
+	font-size: 17px;
+	margin: 26px 0 10px;
+	font-weight: 600;
+	letter-spacing: -0.35px;
+}
+#uwjourney .phone .hero {
+	font-size: 20cqw;
+	line-height: 1;
+	letter-spacing: -0.07em;
+	margin: 0 0 10px -3px;
+}
+#uwjourney .phone .compact {
+	font-size: 15.5cqw;
+}
+#uwjourney .copy {
+	font-size: 16px;
+	line-height: 1.36;
+	max-width: 310px;
+	text-wrap: pretty;
+}
+#uwjourney .shape {
+	width: 90%;
+	height: 232px;
+	margin: auto auto 18px;
+	flex-shrink: 0;
+}
+#uwjourney .phone .chart {
+	margin: auto 0 28px;
+	padding: 14px 12px;
+	background: var(--ink);
+	border-radius: 16px;
+}
+#uwjourney .month {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 10px;
+	font-weight: 600;
+	height: clamp(15px, 2.8cqw, 24px);
+}
+#uwjourney .month span {
+	width: 25px;
+}
+#uwjourney .month div {
+	display: grid;
+	grid-template-columns: repeat(31, 1fr);
+	gap: 2px;
+	flex: 1;
+}
+#uwjourney .month i {
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #534d96;
+}
+#uwjourney .month i.wet {
+	background: #ffed63;
+	border-radius: 65% 0 65% 65%;
+	transform: rotate(-22deg);
+}
+#uwjourney .month i.empty {
+	visibility: hidden;
+}
+#uwjourney .bars {
+	height: 150px;
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+	text-align: center;
+}
+#uwjourney .bars div {
+	flex: 1;
+	font-size: 10px;
+}
+#uwjourney .bars b {
+	display: block;
+	border-radius: 9px 9px 0 0;
+	background: #958cff;
+	margin-bottom: 6px;
+}
+#uwjourney .bars .peak {
+	background: var(--gold);
+}
+#uwjourney .phone .form {
+	margin-top: 22px;
+	display: flex;
+	gap: 9px;
+}
+#uwjourney .phone select {
+	background: #fffced;
+	color: #17135b;
+	min-width: 0;
+	flex: 1;
+	font-size: 16px;
+	padding: 0 40px 0 12px;
+	border-radius: 12px;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%23102f66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 15px center;
+}
+@media (forced-colors: active) {
+	#uwjourney .phone select {
+		appearance: auto;
+		background-image: none;
+		padding-right: 12px;
+		border: 1px solid ButtonText;
+	}
+}
+#uwjourney .detail {
+	margin-top: 17px;
+	border-radius: 16px;
+	padding: 15px;
+	background: var(--ink);
+	font-size: 14px;
+}
+#uwjourney .phone .local-record {
+	margin-top: 10px;
+	padding: 11px 15px;
+}
+#uwjourney .detail strong {
+	font-size: 27px;
+	color: var(--gold);
+	letter-spacing: -1px;
+}
+#uwjourney .summary {
+	margin-top: 20px;
+	border-top: 1px solid #ccc7fa;
+}
+#uwjourney .summary .line {
+	border-bottom: 1px solid #8883e0;
+	padding: 9px 0;
+	font-size: 14px;
+}
+#uwjourney .summary b {
+	color: var(--gold);
+	font-size: 22px;
+	letter-spacing: -0.8px;
+}
+#uwjourney .sources {
+	max-width: 72ch;
+	margin: 0 auto;
+	padding-inline: var(--gutter);
+	font-size: 14px;
+	line-height: 1.55;
+}
+#uwjourney summary {
+	min-height: var(--source-height);
+	text-align: center;
+	padding-block: 10px;
+	box-sizing: border-box;
+	cursor: pointer;
+	font-size: 13px;
+}
+#uwjourney .sources a {
+	display: inline-block;
+	color: var(--gold);
+	padding-block: 12px;
+}
+#uwjourney :is(summary, a):focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: -2px;
+}
+#uwjourney .phone .note {
+	font-size: 12px;
+	margin-top: 8px;
+}
+#uwjourney .blink {
+	animation: uwpop 0.36s ease-out;
+}
+@keyframes uwpop {
+	from {
+		opacity: 0.3;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	#uwjourney .blink {
+		animation: none;
+	}
+}
+#uwjourney .phone :is(input, select, button) {
+	font-family: var(--face);
+	font-weight: 600;
+}
+#uwjourney .phone .waves path:nth-last-child(2) {
+	fill: var(--ink);
+}
+#uwjourney .phone .waves path:last-child {
+	stroke: #b9dff7;
+}
+#uwjourney .phone h2 {
+	font-family: var(--display);
+	letter-spacing: -0.04em;
+	font-size: 11.6cqw;
+	line-height: 1.03;
+}
+#uwjourney .phone .hero {
+	font-size: 17cqw;
+}
+#uwjourney .phone .compact {
+	font-size: 14cqw;
+}
+#uwjourney .phone .brand {
+	font: 800 17px var(--face);
+	letter-spacing: -0.6px;
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+#uwjourney .phone .brand:before {
+	content: "";
+	width: 13px;
+	height: 17px;
+	border-radius: 80% 0 65% 65%;
+	transform: rotate(-27deg);
+	background: var(--gold);
+}
+#uwjourney .phone .back,
+#uwjourney .phone .lookup {
+	background: var(--ink);
+}
+#uwjourney .phone .lang {
+	font: 600 14px var(--face);
+	background: transparent;
+	color: inherit;
+	padding: 0 4px;
+	min-height: 44px;
+}
+#uwjourney .phone .shell {
+	padding-top: 12px;
+}
+#uwjourney .phone .status {
+	margin-bottom: 3px;
+}
+#uwjourney .phone.landing {
+	height: auto;
+	min-height: calc(100dvh - var(--source-height));
+}
+#uwjourney .phone.landing .shell {
+	min-height: inherit;
+	padding-bottom: 0;
+}
+#uwjourney .phone.landing .main {
+	display: flex;
+	flex-direction: column;
+}
+#uwjourney .phone .welcome {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+#uwjourney .phone .scene {
+	width: calc(100% + 2 * var(--gutter));
+	margin: auto calc(-1 * var(--gutter)) -1px;
+	height: auto;
+	flex: none;
+	pointer-events: none;
+}
+#uwjourney .phone .welcome h2 {
+	font-size: min(12.6cqw, 8dvh, 78px);
+	color: #fff8dc;
+	line-height: 1.04;
+	margin: 9px 0 13px;
+}
+#uwjourney .phone .welcome h2 em {
+	color: var(--gold);
+	font-style: normal;
+}
+#uwjourney .phone .welcome .edition {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 1.7px;
+	margin-top: clamp(16px, 5dvh, 64px);
+}
+#uwjourney .phone .welcome .lookup {
+	background: #fffdf3;
+	color: var(--ink);
+	padding: 0 15px;
+	box-shadow: 0 4px 0 #001a4330;
+	margin-top: 20px;
+	border-radius: 16px;
+}
+#uwjourney .phone .welcome input {
+	font-size: 16px;
+	font-weight: 500;
+	min-height: 55px;
+	color: var(--ink);
+	background: none;
+}
+#uwjourney .welcome input::placeholder {
+	color: #42566f;
+}
+#uwjourney .welcome .lookup:focus-within {
+	outline: 3px solid var(--gold);
+	outline-offset: 3px;
+}
+#uwjourney .phone .picker {
+	position: relative;
+}
+#uwjourney .phone .results {
+	background: #fffdf3;
+	top: calc(100% + 4px);
+	box-shadow: 0 10px 25px #001a4336;
+	color: var(--ink);
+	padding: 5px;
+}
+#uwjourney .phone .results button {
+	display: block;
+	padding: 7px 11px;
+	color: var(--ink);
+	line-height: 1.2;
+	font-size: 15px;
+	min-height: 49px;
+}
+#uwjourney .phone .results button small {
+	display: block;
+	font: 500 12px var(--face);
+	margin-top: 3px;
+}
+#uwjourney .phone .results button:focus-visible,
+#uwjourney .phone .results button:hover {
+	background: #e0edf7;
+	outline: 2px solid #3065af;
+	outline-offset: -2px;
+}
+#uwjourney .phone .results p {
+	margin: 10px;
+}
+#uwjourney .phone .welcome .picklang {
+	display: flex;
+	gap: 8px;
+	margin: 19px 0 9px;
+}
+#uwjourney .phone .picklang button {
+	flex: 1;
+	min-height: 50px;
+	background: transparent;
+	color: #fffdf3;
+	border: 1px solid #ffffff90;
+	border-radius: 15px;
+}
+#uwjourney .phone .picklang button[aria-pressed="true"] {
+	background: #fffdf3;
+	color: var(--ink);
+	border-color: #fffdf3;
+}
+#uwjourney .phone .picklang button[aria-pressed="true"]:before {
+	content: "✓ ";
+	font-weight: 800;
+}
+#uwjourney .phone .fine {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.45;
+}
+#uwjourney .phone.landing .waves {
+	display: none;
+}
+#uwjourney .phone.landing .base {
+	margin: 0 calc(-1 * var(--gutter));
+	background: var(--ink);
+	padding: 12px var(--gutter) 0;
+}
+#uwjourney .phone.landing .credit {
+	margin-top: 9px;
+	font-size: 12px;
+}
+#uwjourney .phone .heading {
+	font-size: 15px;
+	margin: 18px 0 9px;
+}
+#uwjourney .phone .copy {
+	font-weight: 500;
+	line-height: 1.35;
+	font-size: 15px;
+}
+#uwjourney .phone .maparea {
+	top: 150px;
+}
+#uwjourney .phone .meta {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin: 12px 0;
+}
+#uwjourney .phone .placeName {
+	font-size: 9cqw;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+#uwjourney .phone .locpreview {
+	height: 205px;
+	margin: 12px auto;
+}
+#uwjourney .phone .summary .line {
+	font-size: 13px;
+}
+#uwjourney .phone .summary b {
+	font-size: 19px;
+}
+#uwjourney .phone .month i.wet {
+	background: var(--gold);
+}
+#uwjourney .phone .detail strong {
+	font-size: 23px;
+}
+#uwjourney .phone .welcome .results {
+	z-index: 8;
+}
+#uwjourney .phone .welcome .picker:focus-within {
+	z-index: 8;
+}
+#uwjourney .phone .results .more {
+	padding: 4px 10px;
+	font-size: 12px;
+}
+#uwjourney .phone .birthday .line {
+	padding: 7px 0;
+	border-bottom: 1px solid #ffffff38;
+	font-size: 14px;
+	gap: 3px;
+}
+#uwjourney .phone .birthday .line b {
+	color: var(--gold);
+}
+#uwjourney .phone .birthday .line span {
+	white-space: nowrap;
+}
+#uwjourney .phone .birthday .line:nth-child(2) b {
+	color: white;
+}
+#uwjourney .phone .birthday .note {
+	font-size: 11px;
+}
+#uwjourney .phone h2 {
+	font-weight: 400;
+	letter-spacing: -0.035em;
+}
+#uwjourney .phone .welcome h2 {
+	letter-spacing: -0.035em;
+}
+#uwjourney .phone .lookup input:focus-visible {
+	outline: none;
+}
+#uwjourney .phone .lookup:focus-within {
+	outline: 3px solid var(--gold);
+	outline-offset: 2px;
+}
+#uwjourney .phone .welcome .picker {
+	z-index: 4;
+}
+#uwjourney .phone .brand {
+	font-weight: 750;
+}
+#uwjourney .phone .base button.back {
+	background: #ffffff25;
+}
+#uwjourney .phone .chart {
+	padding-top: 11px;
+	padding-bottom: 11px;
+}
+#uwjourney .phone .birthday {
+	margin-top: 12px;
+	padding: 12px;
+}
+#uwjourney .phone .birthday .line {
+	font-size: 13px;
+}
+#uwjourney .phone .finish h2 {
+	font-size: 9.3cqw;
+	margin: 13px 0;
+}
+#uwjourney .finish .choices {
+	display: flex;
+	gap: 6px;
+}
+#uwjourney .phone .choices button {
+	flex: 1;
+	background: transparent;
+	border: 1px solid #ffffff88;
+	color: white;
+	font-size: 13px;
+	padding: 0 6px;
+	min-height: 44px;
+}
+#uwjourney .phone .choices button[aria-pressed="true"] {
+	background: #fff9ea;
+	color: var(--ink);
+}
+#uwjourney .phone .resultTitle {
+	font: 400 10cqw/1.1 var(--display);
+	margin: 21px 0 5px;
+	letter-spacing: -0.035em;
+	color: var(--gold);
+}
+#uwjourney .phone .finish .summary {
+	margin-top: 12px;
+}
+#uwjourney .phone .finish .summary b {
+	font-size: clamp(13px, 4.3cqw, 16px);
+}
+#uwjourney .phone .finish .summary .line {
+	padding: 9px 0;
+	font-size: 13px;
+}
+#uwjourney .phone .finish img {
+	height: 306px;
+	width: auto;
+	display: block;
+	margin: 9px auto;
+	border-radius: 12px;
+	box-shadow: 0 0 0 1px #ffffff77;
+}
+#uwjourney .phone .finish .form {
+	margin-top: 8px;
+}
+#uwjourney .phone .finish :where(.form + .outcome) img {
+	height: 250px;
+}
+#uwjourney .phone .finish .outcome .choices button {
+	background: var(--gold);
+	color: var(--ink);
+	font-size: 14px;
+	padding-inline: 6px;
+}
+#uwjourney .phone .finish :where(.outcome:has([role="status"])) img {
+	height: 199px;
+}
+#uwjourney .phone .restart {
+	background: none;
+	display: block;
+	margin: 3px auto 0;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	color: white;
+	font-size: 13px;
+}
+#uwjourney .phone .results {
+	max-height: 225px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+#uwjourney .phone .results button {
+	overflow-wrap: anywhere;
+}
+#uwjourney .phone .lookup input {
+	min-width: 0;
+}
+#uwjourney .phone .action {
+	text-align: left;
+	padding-block: 6px;
+}
+#uwjourney .phone .lang {
+	min-width: 44px;
+}
+#uwjourney .slide {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+#uwjourney .phone .main {
+	overflow: auto;
+	padding: 5px;
+	margin-inline: -5px;
+	scrollbar-width: thin;
+}
+#uwjourney .phone.landing .main {
+	overflow: visible;
+	margin: 0;
+	padding: 0;
+}
+#uwjourney .phone .map-body {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+#uwjourney .phone .map-body h2 {
+	margin-left: 0;
+}
+#uwjourney .phone .map-frame {
+	position: relative;
+	min-height: 195px;
+	flex: 1;
+	margin-bottom: 10px;
+	container-type: size;
+}
+#uwjourney .phone .maparea {
+	inset: 0;
+	margin: auto;
+	width: min(100%, calc(100cqh * 332 / 328));
+	height: auto;
+	aspect-ratio: 332/328;
+}
+#uwjourney .phone .maparea .pin {
+	max-width: 56%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+#uwjourney .phone .maparea path {
+	cursor: pointer;
+}
+#uwjourney .phone .maparea path:hover {
+	fill: #fff9e9;
+}
+#uwjourney .phone .maparea circle {
+	pointer-events: none;
+}
+#uwjourney .phone .map-body .picker {
+	margin: 0 5px;
+}
+#uwjourney .phone .map-body .lookup {
+	margin-inline: -5px;
+}
+#uwjourney .phone .map-body .lookup:focus-within {
+	outline-offset: -3px;
+}
+#uwjourney .phone .detail button {
+	margin-top: 10px;
+}
+#uwjourney .phone .alternate {
+	display: block;
+	margin: 12px auto;
+	color: white;
+	background: var(--ink);
+}
+#uwjourney .phone button:active {
+	filter: brightness(0.85);
+}
+#uwjourney .phone button:disabled {
+	opacity: 0.65;
+	cursor: default;
+}
+#uwjourney .phone:focus {
+	outline: none;
+}
+
+/* Let short screens scroll the choices without obscuring navigation. */
+#uwjourney .phone .form {
+	flex-wrap: wrap;
+}
+#uwjourney .phone .form select {
+	flex-basis: 146px;
+	max-width: 100%;
+}
+#uwjourney .phone .base .line,
+#uwjourney .phone .finish .choices {
+	gap: 10px;
+}
+#uwjourney .phone .shape,
+#uwjourney .phone .locpreview {
+	height: clamp(200px, 36dvh, 380px);
+}
+#uwjourney .phone .slide {
+	row-gap: 6px;
+}
+#uwjourney .phone .copy {
+	max-width: 46ch;
+}
+#uwjourney .phone .welcome .results {
+	max-height: clamp(115px, 30dvh, 300px);
+}
+@media (max-height: 610px) {
+	#uwjourney .phone .results {
+		position: static;
+		margin-top: 6px;
+		max-height: 140px;
+	}
+}
+@media (max-width: 559px) and (max-height: 700px) {
+	#uwjourney .phone .finish .outcome img {
+		height: clamp(110px, 100dvh - 450px, 250px);
+	}
+	#uwjourney .phone .slide > .form select {
+		flex-basis: 115px;
+	}
+}
+
+/* Keep the lakeshore across the bottom in tall portrait windows. */
+@media (min-width: 560px) and (orientation: landscape) {
+	#uwjourney .phone.landing .main {
+		position: static;
+		margin-top: auto;
+		flex: none;
+		width: var(--column);
+	}
+	#uwjourney .phone.landing .base {
+		width: var(--column);
+		margin: 12px 0 auto;
+		padding: 0 0 max(30px, 9dvh);
+		background: none;
+	}
+	#uwjourney .phone .welcome .edition {
+		margin-top: 16px;
+		font-size: 13px;
+	}
+	#uwjourney .phone .welcome h2 {
+		font-size: clamp(34px, min(6.35vw, 11dvh), 92px);
+		margin: 14px 0 24px;
+	}
+	#uwjourney .phone .welcome .lookup {
+		margin-top: 0;
+	}
+	#uwjourney .phone .welcome .picklang {
+		margin: 12px 0 0;
+	}
+	#uwjourney .phone .welcome .scene {
+		position: absolute;
+		right: 0;
+		bottom: -1px;
+		width: min(57%, 118dvh);
+		margin: 0;
+		z-index: -2;
+		clip-path: ellipse(98% 105% at 100% 100%);
+	}
+	#uwjourney .phone.landing::before {
+		content: "";
+		position: absolute;
+		bottom: -1px;
+		left: 0;
+		width: 100%;
+		height: min(13dvh, 10vw);
+		background: var(--ink);
+		clip-path: ellipse(69% 100% at 0 100%);
+		z-index: -1;
+	}
+}
+
+/* A common reading column and a parallel illustration or results column. */
+@media (min-width: 760px), (min-width: 560px) and (orientation: landscape) {
+	#uwjourney {
+		--columns: minmax(0, 1fr) minmax(0, 1fr);
+		--gap: min(6vw, 96px);
+		--column: calc((100% - var(--gap)) / 2);
+	}
+	#uwjourney .phone .shell {
+		padding-top: clamp(12px, 3dvh, 32px);
+	}
+	#uwjourney .phone .brand {
+		font-size: clamp(18px, 1.7vw, 24px);
+	}
+	#uwjourney .phone .lang,
+	#uwjourney .phone .small,
+	#uwjourney .phone .fine,
+	#uwjourney .phone .choices button {
+		font-size: 16px;
+	}
+	#uwjourney .phone .heading,
+	#uwjourney .phone .copy {
+		font-size: clamp(16px, 1.55vw, 22px);
+		line-height: 1.45;
+	}
+	#uwjourney .phone h2,
+	#uwjourney .phone .finish h2 {
+		font-size: clamp(32px, 5.5vw, 82px);
+	}
+	#uwjourney .phone .hero {
+		font-size: clamp(42px, 7.5vw, 110px);
+	}
+	#uwjourney .phone .compact {
+		font-size: clamp(34px, 6.4vw, 91px);
+	}
+	#uwjourney .phone .placeName,
+	#uwjourney .phone .resultTitle {
+		font-size: clamp(30px, 4.8vw, 66px);
+	}
+	#uwjourney .phone:not(.landing) .base {
+		width: var(--column);
+	}
+	#uwjourney .phone .action {
+		padding-inline: 20px;
+		min-height: 52px;
+		font-size: 17px;
+	}
+	#uwjourney .phone .credit {
+		font-size: 13px;
+	}
+
+	/* Flexible outer tracks center short copy while longer content can scroll. */
+	#uwjourney .phone :is(.slide, .finish, .map-body, .main:has(> .locpreview)) {
+		display: grid;
+		grid-template-columns: var(--columns);
+		grid-template-rows: 1fr repeat(5, auto) 1fr;
+		column-gap: var(--gap);
+		row-gap: 0;
+	}
+	#uwjourney .phone .map-body {
+		min-height: 100%;
+		height: auto;
+	}
+	#uwjourney .phone :is(.slide, .finish, .map-body, .main:has(> .locpreview))::before {
+		content: "";
+		grid-area: 1 / 1;
+	}
+	#uwjourney .phone :is(.slide, .finish, .map-body, .main:has(> .locpreview)) > * {
+		grid-column: 1;
+		min-width: 0;
+	}
+	#uwjourney .phone .slide:has(> .finish) {
+		display: flex;
+	}
+	#uwjourney .phone .slide:has(> .finish)::before {
+		content: none;
+	}
+	#uwjourney .phone .slide > .finish {
+		flex: 1;
+	}
+	#uwjourney .phone .slide > :is(.chart, .shape, .form + .detail),
+	#uwjourney .phone .finish > .outcome,
+	#uwjourney .phone .main > .locpreview,
+	#uwjourney .phone .map-body > .map-frame {
+		grid-area: 1 / 2 / -1;
+		align-self: center;
+		margin: 0;
+		width: 100%;
+	}
+	#uwjourney .phone .slide > .shape,
+	#uwjourney .phone .main > .locpreview,
+	#uwjourney .phone .map-body > .map-frame {
+		height: clamp(190px, 55dvh, 600px);
+	}
+	#uwjourney .phone .alternate {
+		justify-self: start;
+		margin-inline: 0;
+	}
+	#uwjourney .phone .map-body .picker {
+		z-index: 2;
+	}
+	#uwjourney .phone .map-body .results {
+		max-height: clamp(110px, 24dvh, 280px);
+	}
+	#uwjourney .phone .chart,
+	#uwjourney .phone .detail {
+		padding: clamp(14px, 2vw, 28px);
+		font-size: 16px;
+	}
+	#uwjourney .phone .month {
+		height: clamp(15px, 1.9vw, 27px);
+		font-size: 12px;
+	}
+	#uwjourney .phone .month span {
+		width: 30px;
+	}
+	#uwjourney .phone .note,
+	#uwjourney .phone .birthday .line,
+	#uwjourney .phone .finish .summary .line {
+		font-size: 15px;
+	}
+	#uwjourney .phone .finish .summary b {
+		font-size: clamp(16px, 1.65vw, 24px);
+	}
+	#uwjourney .phone .finish .outcome img {
+		height: clamp(160px, min(55dvh, 100dvh - 330px), 640px);
+		max-width: 100%;
+		object-fit: contain;
+		margin: 0 auto 16px;
+	}
+	#uwjourney .phone .main:has(.slide > .flood-summary) {
+		container-type: size;
+	}
+	#uwjourney .phone .slide:has(> .flood-summary) {
+		grid-template-rows: auto;
+		align-items: center;
+	}
+	#uwjourney .phone .slide:has(> .flood-summary)::before {
+		content: none;
+	}
+	#uwjourney .phone .slide > .flood-list {
+		grid-column: 2;
+		position: sticky;
+		inset-block: 0;
+		max-height: 100cqh;
+		overflow-y: auto;
+	}
+	#uwjourney .phone .slide:has(.local-record) {
+		grid-template-rows: none;
+		align-content: safe center;
+		grid-auto-flow: dense;
+	}
+	#uwjourney .phone .slide:has(.local-record)::before {
+		content: none;
+	}
+	#uwjourney .phone .slide > .local-record {
+		grid-column: 2;
+		grid-row: span 4;
+		align-self: start;
+		margin: 6px 0;
+		padding-block: 14px;
+	}
+}
+@media (min-width: 560px) and (max-height: 540px) {
+	#uwjourney .phone .main:has(.slide > .form) {
+		container-type: size;
+	}
+	#uwjourney .phone .slide > .birthday {
+		max-height: 100cqh;
+		overflow: auto;
+	}
+	#uwjourney .phone .shell {
+		padding-block: 4px;
+	}
+	#uwjourney .phone .flood-summary .heading {
+		margin-block: 0 3px;
+		font-size: 14px;
+	}
+	#uwjourney .phone .flood-summary h2,
+	#uwjourney .phone .slide:has(> .form) h2,
+	#uwjourney .phone .finish h2 {
+		font-size: clamp(23px, 7dvh, 36px);
+		margin-block: 0 6px;
+	}
+	#uwjourney .phone .slide:has(> .form) :is(.copy, .heading) {
+		font-size: 14px;
+		line-height: 1.25;
+		margin-block: 0 4px;
+	}
+	#uwjourney .phone .slide > .form select {
+		flex-basis: 125px;
+		padding-left: 9px;
+	}
+	#uwjourney .phone .finish .outcome img {
+		height: max(94px, 100dvh - 272px);
+		margin-bottom: 6px;
+	}
+	#uwjourney .phone .welcome h2 {
+		font-size: clamp(30px, 9dvh, 48px);
+		margin-block: 6px 10px;
+	}
+	#uwjourney .phone .welcome .edition,
+	#uwjourney .phone .heading,
+	#uwjourney .phone .form {
+		margin-top: 6px;
+	}
+	#uwjourney .phone.landing .base {
+		padding-bottom: 8px;
+	}
+	#uwjourney .phone .action,
+	#uwjourney .phone .picklang button,
+	#uwjourney .phone .welcome input {
+		min-height: 44px;
+	}
+	#uwjourney .phone .credit {
+		margin-top: 4px;
+		font-size: 12px;
+	}
+	#uwjourney .phone .month {
+		height: max(14px, 1.4vw);
+	}
+	#uwjourney .phone .map-body > .map-frame,
+	#uwjourney .phone .slide > .shape,
+	#uwjourney .phone .main > .locpreview {
+		height: max(165px, 100dvh - 215px);
+		min-height: 165px;
+	}
+}

@@ -1,7 +1,23 @@
 # Ulan Wrapped
 
-Explore a Philippine place's weather through a shareable recap. This repository
-currently provides the offline data import. The web application is in planning.
+Explore a Philippine place's weather through a shareable recap.
+
+## Run the web app
+
+Use Node 24 and pnpm 10.34.9. Run `pnpm install --frozen-lockfile` and point
+`DATABASE_URL` at a PostgreSQL database containing the imported 2026 edition.
+Check for overrides described below. For an empty database, follow the import
+steps first. A populated database is enough to serve the app without local
+snapshot files, a Vercel connection or a map key.
+
+```sh
+pnpm dev --hostname 127.0.0.1 --port 3000
+```
+
+Open [Ulan Wrapped](http://127.0.0.1:3000/) and search for a place or explore the map.
+The app remembers the language on this browser. Commute hours and birthday
+selections stay in the current story and are omitted from shared images and links.
+Use `pnpm build` and `pnpm start` for a local production build.
 
 ## Import the 2026 snapshot
 
@@ -49,6 +65,9 @@ pnpm db:deploy
 pnpm db:import
 ```
 
+Both import modes check the 2026 national totals and the four documented
+weather gaps, and reject negative rainfall before any database write.
+
 Run migrations once for a new database and when the schema changes.
 The import validates first, then writes the edition in a single transaction.
 Running it again for the same snapshot checks the existing row counts and
@@ -73,7 +92,10 @@ Check `pnpm db:import --help` for flags.
 ## Project layout
 
 `scripts/` contains command entry points. `src/modules/snapshot/` reads and
-validates the frozen files. `src/modules/database/` owns PostgreSQL writes.
+validates the frozen files. `src/modules/database/` owns PostgreSQL access.
+`src/app/` contains Next.js entry points. Within `src/modules/`, `places/`
+handles search and map geometry, `weather/` calculates recaps and matches,
+and `journey/`, `story/` and `share/` implement the interactive experience.
 `src/modules/_shared/` holds connection settings shared with Prisma.
 `prisma/` contains the schema and migrations. Run `pnpm test` for the
 tests in `src/tests/` and `pnpm typecheck` for TypeScript verification.

@@ -7,7 +7,10 @@
     "node": "24.x"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "postinstall": "prisma generate",
     "db:deploy": "prisma migrate deploy",
@@ -15,12 +18,21 @@
   },
   "dependencies": {
     "@prisma/client": "^7.10.1",
+    "d3-geo": "3.1.1",
     "dotenv": "18.0.10",
-    "pg": "8.23.1"
+    "next": "16.5.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.0.0",
     "@types/node": "^24.0.0",
     "@types/pg": "8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
     "prisma": "^7.10.1",
     "tsx": "4.23.15",
     "typescript": "5.9.3",

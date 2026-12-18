@@ -42,3 +42,13 @@ Reject altered input and avoid duplicates on repeat. Verify with focused tests,
 offline validation, isolated PostgreSQL import and repeat, rollback and Lalakay
 checks. Developer tooling only. The [approved tasks](../plans/snapshot-import.md)
 are independent of approval of the public app.
+
+## Approved web scope
+
+[docs/adr/2026-12-18-1127-web-app/decision.md](../../adr/2026-12-18-1127-web-app/decision.md) SHA-256 032523434d45e4fc99fb6a5f833a48c86d930f3ce580a4f66e0e182448bf58f3.
+Charlie approved all three [web tasks](../plans/web-app.md). This supersedes
+draft web choices above. Use the imported edition for nationwide place selection,
+maps, full bilingual stories, conditional sourced flood reports, private birthday
+matches, commute and local share images. Follow the complete architecture,
+Applicable Impeccable UX baseline, Approved Visual Contract and controller
+verification plan in the linked decision. No Vercel interaction or publishing.

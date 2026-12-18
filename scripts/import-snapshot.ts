@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { loadDatabaseEnv, resolveDatabaseUrl } from "../src/modules/_shared/database-env";
 import { ImportError, importSnapshot } from "../src/modules/database/import";
-import { SnapshotError, prepareSnapshot } from "../src/modules/snapshot/service";
+import { SnapshotError, prepareRelease } from "../src/modules/snapshot/service";
 
 const defaultDirectory = "../ulan-wrapped-data/2026";
 const usage = `Usage: pnpm db:import [--dry-run] [--dir <path>] [--help]
@@ -50,7 +50,7 @@ async function main() {
 		}
 
 		failure = "Snapshot validation failed.";
-		const snapshot = await prepareSnapshot(values.dir);
+		const snapshot = await prepareRelease(values.dir);
 		const { edition, digest, counts } = snapshot;
 		failure = "Database import failed.";
 		const status = url ? await importSnapshot(url, snapshot) : "dry-run";

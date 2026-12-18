@@ -19,3 +19,5 @@ See [Flood evidence and the Lalakay example](research/flood-evidence.md) for rai
 Create each directory when its first record is needed.
 
 [Approved database import](adr/2026-12-18-1102-snapshot-import/decision.md) · [Implementation tasks](superpowers/plans/snapshot-import.md)
+
+[Web application and Umaga reference](adr/2026-12-18-1127-web-app/decision.md) · [Web tasks](superpowers/plans/web-app.md)

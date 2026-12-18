@@ -1,0 +1,45 @@
+@media (prefers-reduced-motion: no-preference) {
+	.slide {
+		/* Keep the main scroller still and leave room for the focus outline. */
+		overflow-x: clip;
+		overflow-clip-margin: 5px;
+		--entry-offset: clamp(32px, 8vw, 84px);
+	}
+
+	.slide[data-direction="back"] {
+		--entry-offset: clamp(-84px, -8vw, -32px);
+	}
+
+	.slide > :global(.shape),
+	.slide > :global(.chart),
+	.slide > :global(.detail),
+	.slide > :global(.flood-summary) > [aria-hidden="true"],
+	.slide > :global(.finish) > :global(.outcome) {
+		animation: enter 420ms cubic-bezier(0.22, 0.72, 0.24, 1) backwards;
+	}
+
+	.slide :global(.heading),
+	.slide h2,
+	.slide > :global(.copy),
+	.slide > :global(.fine),
+	.slide > :global(.flood-summary) > p {
+		animation: enter 330ms cubic-bezier(0.22, 0.72, 0.24, 1) 45ms backwards;
+	}
+
+	.slide h2 {
+		animation-delay: 85ms;
+	}
+
+	.slide > :global(.copy),
+	.slide > :global(.fine),
+	.slide > :global(.flood-summary) > p {
+		animation-delay: 130ms;
+	}
+}
+
+@keyframes enter {
+	from {
+		opacity: 0;
+		transform: translateX(var(--entry-offset));
+	}
+}
