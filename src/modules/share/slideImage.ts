@@ -1,6 +1,6 @@
 import { dayOfYear, daysInMonth, storyText } from "../story/format";
 import { rainSignature } from "../story/rainSignature";
-import { drawSignature } from "./image";
+import { drawCardHeader, drawSignature } from "./image";
 import type { SlideCard } from "./slideCard";
 
 const skies: Record<string, string> = {
@@ -109,13 +109,8 @@ export async function renderSlide(card: SlideCard, styles: CSSStyleDeclaration):
 	ctx.lineTo(0, 640);
 	ctx.fill();
 
+	drawCardHeader(ctx, styles);
 	ctx.textBaseline = "middle";
-	ctx.fillStyle = cream;
-	ctx.font = "600 18px " + face;
-	ctx.fillText("Ulan Wrapped", 24, 31);
-	ctx.fillStyle = gold;
-	ctx.textAlign = "right";
-	ctx.fillText("2026", 336, 31);
 	ctx.textAlign = "center";
 	ctx.font = "600 11px " + face;
 	if (!(await illustration(ctx, card.art)) && !chart(ctx, card, gold)) {

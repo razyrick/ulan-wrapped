@@ -67,3 +67,12 @@ Charlie also requested Open Graph for Ulan Wrapped. Use one public landscape
 card based on the existing welcome scene. Check the title, description,
 absolute image URL and dimensions on both home and place links. Keep private
 inputs out of the card and preserve shared place links.
+
+## Share image address
+
+Charlie requested the public domain in every shared image. On
+`feat/UW-1-ulan-wrapped` from `dev` at `d08d4720996fe9a36c2b675c475e24c02b6c7fb2`,
+draw ulan-wrapped.jcharlie.dev in the existing card header for slides, recaps
+and weather twins. Retain the dated period, credits and privacy boundaries.
+The controller checks generated PNGs and runs tests and type checks. The
+combined code reviewer checks the focused diff.

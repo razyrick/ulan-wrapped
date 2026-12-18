@@ -2,6 +2,23 @@ import { contours } from "./contours";
 import { aqua, drop, glint, innerRadius, wave } from "../story/rainSignature";
 import type { ShareCard } from "./card";
 
+export const shareDomain = "ulan-wrapped.jcharlie.dev";
+
+export function drawCardHeader(ctx: CanvasRenderingContext2D, styles: CSSStyleDeclaration) {
+	const face = styles.getPropertyValue("--face");
+	ctx.save();
+	ctx.textBaseline = "middle";
+	ctx.textAlign = "left";
+	ctx.fillStyle = "#fff9e9";
+	ctx.font = "600 18px " + face;
+	ctx.fillText("Ulan Wrapped", 24, 31, 132);
+	ctx.textAlign = "right";
+	ctx.fillStyle = styles.getPropertyValue("--gold");
+	ctx.font = "700 14px " + face;
+	ctx.fillText(shareDomain, 336, 31, 168);
+	ctx.restore();
+}
+
 export function renderImage(card: ShareCard, styles: CSSStyleDeclaration) {
 	const canvas = document.createElement("canvas");
 	canvas.width = 1080;
@@ -35,8 +52,7 @@ export function renderImage(card: ShareCard, styles: CSSStyleDeclaration) {
 		ctx.arc(x, y, radius, 0, Math.PI * 2);
 		ctx.fill();
 	};
-	text("Ulan Wrapped", 24, 40, 18);
-	text("2026", 336, 40, 17, gold, "right");
+	drawCardHeader(ctx, styles);
 	ctx.fillStyle = styles.getPropertyValue("--ink");
 	ctx.beginPath();
 	ctx.moveTo(0, 197);

@@ -3,7 +3,7 @@ import { renderSlide } from "./slideImage";
 import { useEffect, useRef, useState } from "react";
 import type { Language } from "../journey/Phone";
 import type { ShareCard } from "./card";
-import { renderImage } from "./image";
+import { renderImage, shareDomain } from "./image";
 
 type ImageResult = { file: File; url: string; canShare: boolean };
 
@@ -98,6 +98,7 @@ export function Preview({ card, lang }: { card: ShareCard | SlideCard; lang: Lan
 							card.model,
 							card.period,
 							card.credit,
+							shareDomain,
 						].join(", ")}
 					/>
 					<div className="choices">
