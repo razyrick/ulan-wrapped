@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Snapshot {
+  edition    Int             @id
+  digest     String
+  manifest   Json
+  coverage   Json
+  sources    Json
+  importedAt DateTime        @default(now())
+  places     Place[]
+  boundaries Boundary[]
+  grids      WeatherGrid[]
+  weather    PlaceWeather[]
+  incidents  FloodIncident[]
+}
+
+model Place {
+  edition  Int
+  psgc     String
+  level    String
+  name     String
+  parent   String?
+  data     Json
+  snapshot Snapshot      @relation(fields: [edition], references: [edition], onDelete: Restrict)
+  weather  PlaceWeather?
+
+  @@id([edition, psgc])
+}
+
+model Boundary {
+  edition  Int
+  filename String
+  data     Json
+  snapshot Snapshot @relation(fields: [edition], references: [edition], onDelete: Restrict)
+
+  @@id([edition, filename])
+}
+
+model WeatherGrid {
+  edition  Int
+  grid     Int
+  data     Json
+  snapshot Snapshot       @relation(fields: [edition], references: [edition], onDelete: Restrict)
+  weather  PlaceWeather[]
+
+  @@id([edition, grid])
+}
+
+model PlaceWeather {
+  edition     Int
+  psgc        String
+  model       String
+  grid        Int?
+  data        Json
+  snapshot    Snapshot     @relation(fields: [edition], references: [edition], onDelete: Restrict)
+  place       Place        @relation(fields: [edition, psgc], references: [edition, psgc], onDelete: Restrict)
+  weatherGrid WeatherGrid? @relation(fields: [edition, grid], references: [edition, grid], onDelete: Restrict)
+
+  @@id([edition, psgc])
+}
+
+model FloodIncident {
+  edition  Int
+  seq      Int
+  date     DateTime @db.Date
+  location String
+  psgc     String?
+  data     Json
+  snapshot Snapshot @relation(fields: [edition], references: [edition], onDelete: Restrict)
+
+  @@id([edition, seq])
+}

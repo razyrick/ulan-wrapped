@@ -1,13 +1,44 @@
 # UW-1 · Ulan Wrapped first release
 
-**Status** — Planning. The release scope is open.
+**Status** — Planning. Nationwide geography is settled.
 
 Build a free Philippine weather recap for a selected place and year. Let
 visitors choose a place on a map. Reuse saved weather so repeat visits can
 serve the same result without another provider request.
 
 The December 18 research brief and Laguna 2025 sample inform the design.
-Resolve coverage, year, local estimates, province summaries, personalization
-and visual direction before finalizing the specification.
+Support province, city or municipality, and barangay recaps nationwide. Skip
+regional selection. Preload all 1,642 cities and municipalities in paced batches
+for nationwide weather twin comparisons and province summaries. Reuse saved
+weather for birthday lookups. Export to JSON first, then load
+the validated files into Prisma Postgres after initialization. Deploy without
+calling the upstream providers. Use the Historical Weather API for cities and
+towns and validate AWS Open Data for barangay estimates. Preserve provenance,
+check elevation and grid selection, and label any parent fallback explicitly.
+Use Jan 1–Dec 17, 2026 inclusive (351 Manila dates), with no January refresh.
+Label the cutoff on recaps and exports. Keep 2025 for tests.
+Include “When the rain wouldn’t stop” for the wettest two consecutive local
+dates, with a January comparison when supported. Keep it separate from flood
+reporting. Verify Lalakay against 83.6 mm on August 17–18 and 51.1 mm in January.
+Show both province-wide days and local place highlights for heat and rain.
+Include the rainiest day by provincial average, heaviest local day and highest
+annual city or town total. Resolve personalization and visual direction before finalizing the specification.
 
 [Documentation index](../../index.md)
+
+[Draft decisions](../../adr/2026-12-18-0656-ulan-wrapped/decision.md) · Branch `feat/UW-1-ulan-wrapped` from `dev` at `dfee4948b083b31297291a3d90e390e9868fda3f`.
+
+## Approved import scope
+
+[docs/adr/2026-12-18-1102-snapshot-import/decision.md](../../adr/2026-12-18-1102-snapshot-import/decision.md)
+SHA-256 `c9ec00e405bdf0c1115f1c31912d6c3425466d935c24ce23409a57436be4eeff`.
+
+Use ODeL-style Node 24, pnpm, Prisma and ignored Vercel env files for a local,
+atomic import of the frozen 2026 snapshot. Separate scripts, checked file
+reading, domain validation and database persistence. Preserve the place
+hierarchy, boundaries, weather sources, gaps and flood evidence with its
+limitations. No provider requests, secrets, raw research or hosted writes.
+Reject altered input and avoid duplicates on repeat. Verify with focused tests,
+offline validation, isolated PostgreSQL import and repeat, rollback and Lalakay
+checks. Developer tooling only. The [approved tasks](../plans/snapshot-import.md)
+are independent of approval of the public app.
