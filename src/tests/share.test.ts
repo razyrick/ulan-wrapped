@@ -104,12 +104,12 @@ test("commute image reports count without exporting trip hours, birthdays or oth
 	expect(JSON.stringify(card)).not.toMatch(/March 23|Unselected|7 AM|5 PM|birthday|commute":|psgc/);
 });
 
-test("flood cards count distinct dates and location records separately from observations", () => {
+test("flood cards highlight site and date records, not days or source observations", () => {
 	const data = {
 		...recap,
-		floods: ["2026-08-01", "2026-08-01", "2026-08-02"].map((date) => ({
+		floods: ["2026-08-01", "2026-08-01", "2026-08-02"].map((date, i) => ({
 			date,
-			location: "Example Road",
+			location: i === 1 ? "Market Street" : "Example Road",
 			observations: [15, 16].map((page) => ({
 				source: "ndrrmc",
 				url: "https://example.org/20260807-Situational_Report_No._3_for_TC_SAMPLE.pdf",
@@ -118,17 +118,19 @@ test("flood cards count distinct dates and location records separately from obse
 		})),
 	} as unknown as Recap;
 	const card = slideCard(data, "en", "flood", {});
-	expect(card.value).toBe("2 days");
-	expect(card.subtitle).toContain("3 location records");
+	expect(card.value).toBe("3");
+	expect(card.subtitle).toBe("Reported flood incidents");
+	expect(card.copy).toContain("location and date");
 	expect(card.callout).toBe("Let's not forget flood control!");
 	const fil = slideCard(data, "fil", "flood", {});
-	expect(fil.value).toBe("2 araw");
-	expect(fil.subtitle).toContain("3 tala ng lokasyon");
+	expect(fil.value).toBe("3");
+	expect(fil.subtitle).toBe("Naiulat na pagbaha");
+	expect(fil.copy).toContain("lugar at petsa");
 	expect(fil.callout).toBe("Huwag kalimutan ang pagkontrol sa baha!");
 	expect(fil.copy).toContain("Hindi kumpleto");
 	const single = slideCard({ ...data, floods: data.floods.slice(0, 1) }, "en", "flood", {});
-	expect(single.value).toBe("1 day");
-	expect(single.subtitle).toMatch(/1 location record$/);
+	expect(single.value).toBe("1");
+	expect(single.subtitle).toBe("Reported flood incident");
 	expect(card.credit).toContain("NDRRMC SitRep #3 · 2026-08-07 · p. 15");
 	expect(card.credit).not.toContain("+");
 	expect(card.copy).toContain("incomplete");

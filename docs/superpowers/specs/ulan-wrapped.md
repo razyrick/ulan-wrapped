@@ -84,3 +84,12 @@ On `feat/UW-1-ulan-wrapped` from `dev` at `7f57a7dfeb82208c00381c52ae2b2acbb232d
 give the existing reminder its own gold heading above the coverage note.
 Keep both languages, report counts, source, period and domain. The controller
 checks both PNGs and runs tests and type checks. Review the focused diff.
+
+## Flood share count
+
+Charlie requested the reported incident count instead of days as the main
+figure on the flood share image. On `feat/UW-1-ulan-wrapped` from `dev` at
+`85c90fa379dbb330771bb1a2d795e1f9b2054b22`, count the frozen site/date
+records, not individual observations. Explain the unit and incomplete coverage
+in both languages. Keep the reminder, citation and detailed slide intact.
+The controller verifies tests and both images. Review the focused diff.

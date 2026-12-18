@@ -86,13 +86,13 @@ export function slideCard(
 		return {
 			...base,
 			subtitle: en
-				? `Reported flooding · ${count} location ${count === 1 ? "record" : "records"}`
-				: `Naiulat na baha · ${count} tala ng lokasyon`,
-			value: days(new Set(recap.floods.map((r) => r.date)).size),
+				? count === 1 ? "Reported flood incident" : "Reported flood incidents"
+				: "Naiulat na pagbaha",
+			value: String(count),
 			callout: en ? "Let's not forget flood control!" : "Huwag kalimutan ang pagkontrol sa baha!",
 			copy: en
-				? "Reports cover specific sites only. Coverage is incomplete."
-				: "Sa mga iniulat na lugar lang ito. Hindi kumpleto ang mga ulat.",
+				? "Counted by location and date. Reports are incomplete."
+				: "Bilang ayon sa lugar at petsa. Hindi kumpleto ang mga ulat.",
 			credit: floodCredit(recap.floods, en),
 			model: en ? "Flood reports" : "Mga ulat ng baha",
 		};
