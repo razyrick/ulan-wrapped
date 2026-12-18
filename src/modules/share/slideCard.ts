@@ -13,6 +13,7 @@ export type SlideCard = Metric & {
 	credit: string;
 	model: string;
 	art?: string;
+	callout?: string;
 	series?: number[];
 };
 
@@ -88,9 +89,10 @@ export function slideCard(
 				? `Reported flooding · ${count} location ${count === 1 ? "record" : "records"}`
 				: `Naiulat na baha · ${count} tala ng lokasyon`,
 			value: days(new Set(recap.floods.map((r) => r.date)).size),
+			callout: en ? "Let's not forget flood control!" : "Huwag kalimutan ang pagkontrol sa baha!",
 			copy: en
-				? "Reports cover specific sites only. Coverage is incomplete. Let's not forget flood control!"
-				: "Sa mga iniulat na lugar lang ito. Hindi kumpleto ang mga ulat. Huwag kalimutan ang pagkontrol sa baha!",
+				? "Reports cover specific sites only. Coverage is incomplete."
+				: "Sa mga iniulat na lugar lang ito. Hindi kumpleto ang mga ulat.",
 			credit: floodCredit(recap.floods, en),
 			model: en ? "Flood reports" : "Mga ulat ng baha",
 		};

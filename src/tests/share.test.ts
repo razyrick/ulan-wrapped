@@ -120,9 +120,12 @@ test("flood cards count distinct dates and location records separately from obse
 	const card = slideCard(data, "en", "flood", {});
 	expect(card.value).toBe("2 days");
 	expect(card.subtitle).toContain("3 location records");
+	expect(card.callout).toBe("Let's not forget flood control!");
 	const fil = slideCard(data, "fil", "flood", {});
 	expect(fil.value).toBe("2 araw");
 	expect(fil.subtitle).toContain("3 tala ng lokasyon");
+	expect(fil.callout).toBe("Huwag kalimutan ang pagkontrol sa baha!");
+	expect(fil.copy).toContain("Hindi kumpleto");
 	const single = slideCard({ ...data, floods: data.floods.slice(0, 1) }, "en", "flood", {});
 	expect(single.value).toBe("1 day");
 	expect(single.subtitle).toMatch(/1 location record$/);

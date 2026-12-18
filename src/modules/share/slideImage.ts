@@ -153,8 +153,14 @@ export async function renderSlide(card: SlideCard, styles: CSSStyleDeclaration):
 	block(card.subtitle, 322, 48, 20);
 	ctx.fillStyle = gold;
 	block(card.value, 394, 88, 58, true);
-	ctx.fillStyle = cream;
-	block(card.copy, 486, 86, 16);
+	if (card.callout) {
+		block(card.callout, 461, 45, 20, true);
+		ctx.fillStyle = cream;
+		block(card.copy, 509, 40, 14);
+	} else {
+		ctx.fillStyle = cream;
+		block(card.copy, 486, 86, 16);
+	}
 	ctx.fillStyle = "#ffffff44";
 	ctx.fillRect(22, 539, 316, 1);
 	ctx.fillStyle = cream;

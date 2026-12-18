@@ -93,7 +93,7 @@ export function Preview({ card, lang }: { card: ShareCard | SlideCard; lang: Lan
 							card.title,
 							card.subtitle,
 							...("scene" in card
-								? [card.value, card.copy]
+								? [card.value, card.callout, card.copy].filter(Boolean)
 								: card.rows.map((row) => row.join(" "))),
 							card.model,
 							card.period,

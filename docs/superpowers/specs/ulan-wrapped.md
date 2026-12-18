@@ -76,3 +76,11 @@ draw ulan-wrapped.jcharlie.dev in the existing card header for slides, recaps
 and weather twins. Retain the dated period, credits and privacy boundaries.
 The controller checks generated PNGs and runs tests and type checks. The
 combined code reviewer checks the focused diff.
+
+## Flood share reminder
+
+Charlie requested a visible “Let's not forget flood control!” on flood PNGs.
+On `feat/UW-1-ulan-wrapped` from `dev` at `7f57a7dfeb82208c00381c52ae2b2acbb232ddda`,
+give the existing reminder its own gold heading above the coverage note.
+Keep both languages, report counts, source, period and domain. The controller
+checks both PNGs and runs tests and type checks. Review the focused diff.
